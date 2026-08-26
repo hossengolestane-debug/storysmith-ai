@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Node / frontend
+node_modules/
+desktop/dist/
+desktop/src-tauri/target/
+*.tsbuildinfo
+
+# StorySmith local data
+.storysmith/
+*.db
+*.db-wal
+*.db-shm
+*.storysmith
+recovery/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Env
+.env
+.env.local
