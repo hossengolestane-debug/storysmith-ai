@@ -150,6 +150,10 @@ class AppStore:
             """,
             (new_id(), ch_id),
         )
+        await cat.execute(
+            "UPDATE projects SET chapter_count = 1, updated_at = ? WHERE id = ?",
+            (utcnow(), pid),
+        )
         return await self.get_project(pid)
 
     async def get_project(self, project_id: str) -> dict[str, Any]:

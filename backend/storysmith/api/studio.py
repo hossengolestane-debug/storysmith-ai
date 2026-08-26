@@ -5,6 +5,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException
 
 from storysmith.api.deps import manuscript
+from storysmith.services.store import store
 
 router = APIRouter(prefix="/api/projects/{project_id}", tags=["studio"])
 
@@ -120,7 +121,9 @@ async def chapters(project_id: str) -> list[dict[str, Any]]:
 
 @router.post("/chapters")
 async def create_chapter(project_id: str, body: dict[str, Any]) -> dict[str, Any]:
-    return await (await manuscript(project_id)).upsert_chapter(body)
+    chapter = await (await manuscript(project_id)).upsert_chapter(body)
+    await store.update_catalog_counts(project_id)
+    return chapter
 
 
 @router.put("/chapters/{cid}")
@@ -144,7 +147,10 @@ async def create_scene(project_id: str, body: dict[str, Any]) -> dict[str, Any]:
 @router.put("/scenes/{sid}")
 async def update_scene(project_id: str, sid: str, body: dict[str, Any]) -> dict[str, Any]:
     try:
-        return await (await manuscript(project_id)).upsert_scene(body, sid)
+        scene = await (await manuscript(project_id)).upsert_scene(body, sid)
+        if "content" in body:
+            await store.update_catalog_counts(project_id)
+        return scene
     except KeyError:
         raise HTTPException(404, "Scene not found")
 
